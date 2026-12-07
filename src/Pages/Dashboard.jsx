@@ -1,105 +1,106 @@
-
-import Sidebar from "../Components/Sidebar";
-import Navbar from "../Components/Navbar";
+import { useState } from "react";
 import StatCard from "../Components/StatCard";
+import RevenueChart from "../Components/RevenueChart";
+import RecentActivity from "../Components/RecentActivity";
 import {
   Users,
-  DollarSign,
+  IndianRupee,
   ShoppingCart,
   TrendingUp,
-  ArrowUpRight
+  Calendar
 } from "lucide-react";
+import {
+  getDashboardData,
+  recentActivities,
+  formatCurrency,
+  formatNumber,
+  formatPercentage
+} from "../data/mockDashboardData";
 
-function Dashboard({ onLogout }) {
+function Dashboard() {
+  const [dateRange, setDateRange] = useState("30d");
+
+  const currentData = getDashboardData(dateRange);
+  const { stats, revenueChart, comparisonLabel } = currentData;
+
+  const getRangeSubtitle = (range) => {
+    switch (range) {
+      case "7d":
+        return "Daily";
+      case "90d":
+        return "Quarterly";
+      case "30d":
+      default:
+        return "Monthly";
+    }
+  };
+
   return (
-    <div className="dashboard-layout">
-      <Sidebar onLogout={onLogout} />
-
-      <main className="main-content">
-        <Navbar />
-
-        <div className="dashboard-heading">
-          <div>
-            <h1>Dashboard Overview</h1>
-            <p>Welcome back! Here's what's happening today.</p>
-          </div>
-          <button className="date-btn">Last 30 Days</button>
+    <>
+      <div className="dashboard-heading">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p>Welcome back! Here's what's happening today.</p>
         </div>
 
-        <div className="stats-grid">
-          <StatCard
-            title="Total Revenue"
-            value="$45,230"
-            change="+12.5%"
-            icon={<DollarSign />}
-          />
-
-          <StatCard
-            title="Total Users"
-            value="2,450"
-            change="+8.2%"
-            icon={<Users />}
-          />
-
-          <StatCard
-            title="Total Orders"
-            value="1,250"
-            change="+15.3%"
-            icon={<ShoppingCart />}
-          />
-
-          <StatCard
-            title="Growth Rate"
-            value="24.8%"
-            change="+5.4%"
-            icon={<TrendingUp />}
-          />
+        <div className="date-filter-wrapper">
+          <Calendar size={16} className="date-filter-icon" />
+          <select
+            className="date-select"
+            value={dateRange}
+            onChange={(e) => setDateRange(e.target.value)}
+            aria-label="Filter by date range"
+          >
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+          </select>
         </div>
+      </div>
 
-        <div className="content-grid">
-          <div className="panel chart-panel">
-            <h3>Revenue Overview</h3>
-            <p>Monthly revenue performance</p>
+      <div className="stats-grid">
+        <StatCard
+          title="Total Revenue"
+          value={formatCurrency(stats.revenue.current)}
+          change={stats.revenue.change}
+          comparisonLabel={comparisonLabel}
+          icon={<IndianRupee />}
+        />
 
-            <div className="chart-placeholder">
-              <div className="chart-bars">
-                {[40, 65, 45, 80, 55, 90, 70, 100, 60, 85, 50, 75].map(
-                  (height, index) => (
-                    <div
-                      key={index}
-                      className="chart-bar"
-                      style={{ height: `${height}%` }}
-                    />
-                  )
-                )}
-              </div>
-            </div>
-          </div>
+        <StatCard
+          title="Total Users"
+          value={formatNumber(stats.users.current)}
+          change={stats.users.change}
+          comparisonLabel={comparisonLabel}
+          icon={<Users />}
+        />
 
-          <div className="panel activity-panel">
-            <h3>Recent Activity</h3>
+        <StatCard
+          title="Total Orders"
+          value={formatNumber(stats.orders.current)}
+          change={stats.orders.change}
+          comparisonLabel={comparisonLabel}
+          icon={<ShoppingCart />}
+        />
 
-            {[
-              ["New user registered", "John Smith", "2 min ago"],
-              ["New order received", "Order #1024", "15 min ago"],
-              ["Payment completed", "$450.00", "1 hour ago"],
-              ["New user registered", "Sarah Wilson", "3 hours ago"]
-            ].map((item, index) => (
-              <div className="activity-item" key={index}>
-                <div className="activity-icon">
-                  <ArrowUpRight size={18} />
-                </div>
-                <div>
-                  <strong>{item[0]}</strong>
-                  <p>{item[1]}</p>
-                </div>
-                <small>{item[2]}</small>
-              </div>
-            ))}
-          </div>
-        </div>
-      </main>
-    </div>
+        <StatCard
+          title="Growth Rate"
+          value={formatPercentage(stats.growth.current)}
+          change={stats.growth.change}
+          comparisonLabel={comparisonLabel}
+          icon={<TrendingUp />}
+        />
+      </div>
+
+      <div className="content-grid">
+        <RevenueChart
+          data={revenueChart}
+          timeRangeLabel={getRangeSubtitle(dateRange)}
+        />
+
+        <RecentActivity activities={recentActivities} />
+      </div>
+    </>
   );
 }
 

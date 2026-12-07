@@ -1,4 +1,4 @@
-
+import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -12,37 +12,62 @@ function Sidebar({ onLogout }) {
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-icon">N</div>
-        <h2>Nexicus</h2>
+        <div className="brand-info">
+          <h2>Nexicus</h2>
+          <span className="brand-tag">PRO</span>
+        </div>
       </div>
 
-      <p className="menu-label">MAIN MENU</p>
+      <p className="menu-label">MAIN NAVIGATION</p>
 
-      <nav>
-        <a className="nav-link active" href="#dashboard">
-          <LayoutDashboard size={19} />
-          Dashboard
-        </a>
+      <nav className="sidebar-nav">
+        <NavLink
+          to="/dashboard"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          <LayoutDashboard size={18} className="nav-icon" />
+          <span>Dashboard</span>
+        </NavLink>
 
-        <a className="nav-link" href="#users">
-          <Users size={19} />
-          Users
-        </a>
+        <NavLink
+          to="/users"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          <Users size={18} className="nav-icon" />
+          <span>Users</span>
+        </NavLink>
 
-        <a className="nav-link" href="#analytics">
-          <BarChart3 size={19} />
-          Analytics
-        </a>
+        <NavLink
+          to="/analytics"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          <BarChart3 size={18} className="nav-icon" />
+          <span>Analytics</span>
+        </NavLink>
 
-        <a className="nav-link" href="#settings">
-          <Settings size={19} />
-          Settings
-        </a>
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          <Settings size={18} className="nav-icon" />
+          <span>Settings</span>
+        </NavLink>
       </nav>
 
-      <button className="logout-btn" onClick={onLogout}>
-        <LogOut size={19} />
-        Logout
-      </button>
+      <div className="sidebar-footer">
+        <button className="logout-btn" onClick={onLogout} type="button">
+          <LogOut size={18} className="logout-icon" />
+          <span>Sign Out</span>
+        </button>
+      </div>
     </aside>
   );
 }

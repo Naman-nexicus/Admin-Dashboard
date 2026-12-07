@@ -1,40 +1,60 @@
-
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Lock, Mail, Eye, EyeOff, ShieldCheck } from "lucide-react";
 
-function Login({ onLogin }) {
+function Login({ onLogin, isAuthenticated }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className="login-container">
       <div className="login-card">
-
-        <div className="login-logo">
-          <span>N</span>
+        <div className="login-header">
+          <div className="login-logo-wrap">
+            <div className="login-logo">N</div>
+          </div>
+          <h1>Welcome back</h1>
+          <p className="login-subtitle">
+            Sign in to manage your Nexicus workspace
+          </p>
         </div>
 
-        <div className="login-heading">
-          <span className="login-tag">ADMIN PORTAL</span>
-          <h1>Welcome Back!</h1>
-          <p>Please sign in to access your dashboard.</p>
+        <div className="demo-notice">
+          <ShieldCheck size={16} />
+          <span>Demo Environment: Any email & password will grant access.</span>
         </div>
+
+        {isAuthenticated && (
+          <div style={{ marginBottom: "16px", textAlign: "center" }}>
+            <Link
+              to="/dashboard"
+              style={{
+                fontSize: "13px",
+                color: "#4f46e5",
+                textDecoration: "none",
+                fontWeight: "600"
+              }}
+            >
+              Active session detected &rarr; Go to Dashboard
+            </Link>
+          </div>
+        )}
 
         <form
           onSubmit={(e) => {
             e.preventDefault();
             onLogin();
           }}
+          className="login-form"
         >
           <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-
+            <label htmlFor="login-email">Email Address</label>
             <div className="input-box">
-              <Mail size={19} />
+              <Mail size={16} className="input-icon" />
               <input
-                id="email"
+                id="login-email"
                 type="email"
-                placeholder="Enter your email"
+                placeholder="name@company.com"
+                defaultValue="admin@nexicus.com"
                 autoComplete="email"
                 required
               />
@@ -42,48 +62,36 @@ function Login({ onLogin }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Password</label>
-
+            <label htmlFor="login-password">Password</label>
             <div className="input-box">
-              <Lock size={19} />
-
+              <Lock size={16} className="input-icon" />
               <input
-                id="password"
+                id="login-password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
+                placeholder="Enter password"
+                defaultValue="admin123"
                 autoComplete="current-password"
                 required
               />
-
               <button
                 type="button"
                 className="eye-btn"
-                aria-label={showPassword ? "Hide password" : "Show password"}
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? (
-                  <EyeOff size={19} />
-                ) : (
-                  <Eye size={19} />
-                )}
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
           </div>
 
           <button className="login-btn" type="submit">
-            Sign In
+            Sign In to Nexicus
           </button>
         </form>
 
-        <div className="login-security">
-          <ShieldCheck size={16} />
-          <span>Secure Admin Access</span>
-        </div>
-
-        <div className="login-footer">
-          © 2026 Admin Dashboard. All rights reserved.
-        </div>
-
+        <p className="login-footer">
+          © 2026 Nexicus SaaS Systems. All rights reserved.
+        </p>
       </div>
     </div>
   );
