@@ -55,6 +55,7 @@ function Login({ onLogin, isAuthenticated }) {
                 type="email"
                 placeholder="name@company.com"
                 defaultValue="admin@nexicus.com"
+                autoComplete="email"
                 required
               />
             </div>
@@ -69,6 +70,7 @@ function Login({ onLogin, isAuthenticated }) {
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter password"
                 defaultValue="admin123"
+                autoComplete="current-password"
                 required
               />
               <button
